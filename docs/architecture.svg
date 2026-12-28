@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="822" viewBox="0 0 960 822" role="img" aria-labelledby="title desc">
+  <title id="title">Learning a sine wave with a spline KAN and a SiLU MLP</title>
+  <desc id="desc">Both regressors train on the same 512 pairs. In each KAN column, two learned input curves contribute to a hidden sum. A third curve maps that sum to an output contribution. The MLP combines 36 SiLU activations. On 256 held-out pairs, seed 17 gives RMSE 0.00832 for the KAN and 0.05733 for the MLP after 500 steps.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; font-size: 24px; font-weight: 700; text-anchor: middle; fill: #f1f5fc; }
+    .head { font-size: 29px; letter-spacing: -0.6px; }
+    .note { font-size: 20px; font-weight: 400; fill: #c0cfe2; }
+    .label { font-size: 19px; font-weight: 600; }
+    .ink { fill: #10213a; }
+    .mint { fill: #57e0cb; }
+    .blue { fill: #8eb5ff; }
+    .feedback { fill: #ffad79; }
+    .line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+  </style>
+  <rect x="1" y="1" width="958" height="820" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <g>
+    <rect x="303" y="24" width="354" height="60" rx="30" fill="#dae8fa"/>
+    <path class="line" d="M334 54q11-32 22 0t22 0" stroke="#099c90"/>
+    <text class="ink" x="504" y="62">512 training pairs</text>
+    <path class="line" d="M443 84q0 21-19 21H266q-20 0-20 19" stroke="#57e0cb"/>
+    <path d="M239 122h14l-7 12z" fill="#57e0cb"/>
+    <path class="line" d="M517 84q0 21 19 21H694q20 0 20 19" stroke="#8eb5ff"/>
+    <path d="M707 122h14l-7 12z" fill="#8eb5ff"/>
+  </g>
+  <g>
+    <text class="head mint" x="246" y="162">Spline KAN</text>
+    <text class="note" x="246" y="190">Each column follows one hidden unit.</text>
+    <text class="label mint" x="71" y="244">x₀</text>
+    <text class="label mint" x="71" y="299">x₁</text>
+    <text class="label" x="71" y="355">Out</text>
+    <!-- Twelve learned responses from the default run, sampled on the same axes. -->
+    <g transform="translate(142 238)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,-4.9 -27.6,-4.9 -25.2,-3 -22.8,-0.4 -20.4,1.7 -18,3.2 -15.6,3.9 -13.2,3.9 -10.8,3.3 -8.4,2.5 -6,1.7 -3.6,1.1 -1.2,0.6 1.2,0.3 3.6,-0.1 6,-0.5 8.4,-1.1 10.8,-2 13.2,-3.1 15.6,-4.3 18,-5.7 20.4,-7.4 22.8,-9.6 25.2,-12.3 27.6,-15.8 30,-20" fill="none" stroke="#57e0cb" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(225 238)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,-0.7 -27.6,2.5 -25.2,5.2 -22.8,6.7 -20.4,6.8 -18,5.8 -15.6,4.4 -13.2,2.9 -10.8,1.6 -8.4,0.5 -6,-0.6 -3.6,-1.6 -1.2,-2.6 1.2,-3.5 3.6,-4.3 6,-5 8.4,-5.6 10.8,-6.1 13.2,-6.7 15.6,-7.8 18,-9.2 20.4,-11 22.8,-12.9 25.2,-14.9 27.6,-16.9 30,-19.1" fill="none" stroke="#57e0cb" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(308 238)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,-12.3 -27.6,-12 -25.2,-11.8 -22.8,-11.6 -20.4,-11.1 -18,-10.4 -15.6,-9.4 -13.2,-8 -10.8,-6.4 -8.4,-4.7 -6,-2.8 -3.6,-0.9 -1.2,1 1.2,2.8 3.6,4.5 6,6.2 8.4,7.6 10.8,8.9 13.2,10.1 15.6,11.2 18,12.2 20.4,13.1 22.8,13.9 25.2,14.3 27.6,14.2 30,13.1" fill="none" stroke="#57e0cb" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(391 238)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,-17.8 -27.6,-16.4 -25.2,-14.9 -22.8,-13.4 -20.4,-11.9 -18,-10.3 -15.6,-8.8 -13.2,-7.2 -10.8,-5.6 -8.4,-4 -6,-2.3 -3.6,-0.6 -1.2,1.1 1.2,2.9 3.6,4.8 6,6.6 8.4,8.4 10.8,10.1 13.2,11.7 15.6,13.3 18,14.7 20.4,16 22.8,17 25.2,17.7 27.6,17.9 30,17.7" fill="none" stroke="#57e0cb" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(142 293)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,-7 -27.6,-6.5 -25.2,-6.1 -22.8,-5.7 -20.4,-5.3 -18,-4.7 -15.6,-4.1 -13.2,-3.5 -10.8,-2.8 -8.4,-2.3 -6,-1.9 -3.6,-1.6 -1.2,-1.5 1.2,-1.4 3.6,-1.5 6,-1.6 8.4,-1.7 10.8,-1.8 13.2,-2 15.6,-2.1 18,-2.3 20.4,-2.6 22.8,-3.1 25.2,-3.7 27.6,-4.7 30,-6.2" fill="none" stroke="#57e0cb" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(225 293)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,-6.5 -27.6,-6.4 -25.2,-6 -22.8,-5.4 -20.4,-4.9 -18,-4.5 -15.6,-4.3 -13.2,-4.2 -10.8,-4.2 -8.4,-4.3 -6,-4.3 -3.6,-4.3 -1.2,-4.3 1.2,-4.4 3.6,-4.5 6,-4.6 8.4,-4.6 10.8,-4.6 13.2,-4.6 15.6,-4.5 18,-4.4 20.4,-4.4 22.8,-4.4 25.2,-4.6 27.6,-5.2 30,-6.3" fill="none" stroke="#57e0cb" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(308 293)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,2.1 -27.6,1.3 -25.2,0.8 -22.8,0.4 -20.4,0 -18,-0.4 -15.6,-1 -13.2,-1.6 -10.8,-2.3 -8.4,-2.9 -6,-3.2 -3.6,-3.3 -1.2,-3.3 1.2,-3.4 3.6,-3.7 6,-3.9 8.4,-4.2 10.8,-4.4 13.2,-4.5 15.6,-4.5 18,-4.3 20.4,-4 22.8,-3.4 25.2,-2.6 27.6,-1.4 30,0.4" fill="none" stroke="#57e0cb" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(391 293)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,3.9 -27.6,2.5 -25.2,1.1 -22.8,-0.3 -20.4,-1.6 -18,-2.6 -15.6,-3.3 -13.2,-3.7 -10.8,-3.9 -8.4,-4 -6,-4.2 -3.6,-4.4 -1.2,-4.5 1.2,-4.4 3.6,-4 6,-3.4 8.4,-2.7 10.8,-1.8 13.2,-0.9 15.6,0.1 18,1.2 20.4,2.2 22.8,3.3 25.2,4.3 27.6,5.1 30,5.2" fill="none" stroke="#57e0cb" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(142 348)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,-2 -27.6,-1.8 -25.2,-1.2 -22.8,-0.4 -20.4,0.3 -18,0.9 -15.6,1.5 -13.2,2.2 -10.8,2.7 -8.4,2.8 -6,2.2 -3.6,1 -1.2,-0.4 1.2,-1.4 3.6,-2 6,-2 8.4,-1.5 10.8,-0.5 13.2,1 15.6,2.9 18,5.1 20.4,7.6 22.8,10.1 25.2,12.7 27.6,15.4 30,18" fill="none" stroke="#b5f7e5" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(225 348)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,-0.5 -27.6,0.9 -25.2,2.2 -22.8,3.4 -20.4,4.5 -18,5.4 -15.6,6.1 -13.2,6.6 -10.8,6.9 -8.4,6.7 -6,5.8 -3.6,4.2 -1.2,2.1 1.2,-0.1 3.6,-2.2 6,-3.8 8.4,-4.5 10.8,-4.2 13.2,-3.3 15.6,-2.1 18,-0.8 20.4,0.3 22.8,1.3 25.2,2.1 27.6,2.5 30,2.6" fill="none" stroke="#b5f7e5" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(308 348)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,-1.8 -27.6,-8.1 -25.2,-8.5 -22.8,-6.8 -20.4,-6.1 -18,-6.7 -15.6,-7.7 -13.2,-8.4 -10.8,-8.5 -8.4,-7.8 -6,-6.5 -3.6,-4.5 -1.2,-2 1.2,0.7 3.6,3.4 6,6 8.4,8.2 10.8,9.9 13.2,10.9 15.6,10.9 18,10 20.4,8.2 22.8,5.8 25.2,3.1 27.6,0.9 30,0.2" fill="none" stroke="#b5f7e5" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(391 348)">
+      <rect x="-37" y="-24" width="74" height="48" rx="6" fill="#103133" stroke="#26575b"/>
+      <path d="M-31 0H31 M0 -20V20" stroke="#356361"/>
+      <polyline points="-30,2.5 -27.6,-0.2 -25.2,-3.2 -22.8,-6.1 -20.4,-8.5 -18,-10.1 -15.6,-10.9 -13.2,-10.9 -10.8,-10.2 -8.4,-8.7 -6,-6.6 -3.6,-4.1 -1.2,-1.2 1.2,1.8 3.6,4.8 6,7.5 8.4,9.6 10.8,11 13.2,11.5 15.6,11.2 18,10 20.4,8.1 22.8,5.7 25.2,2.9 27.6,0 30,-2.9" fill="none" stroke="#b5f7e5" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g>
+    <text class="head blue" x="714" y="162">SiLU MLP</text>
+    <text class="note" x="714" y="190">Both inputs feed all 36 hidden units.</text>
+    <g fill="none" stroke="#8eb5ff" stroke-width="1.9" stroke-opacity=".42">
+      <path d="M555 260L647 222 M555 326L647 222 M781 222L873 292"/>
+      <path d="M555 260L647 250 M555 326L647 250 M781 250L873 292"/>
+      <path d="M555 260L647 278 M555 326L647 278 M781 278L873 292"/>
+      <path d="M555 260L647 306 M555 326L647 306 M781 306L873 292"/>
+      <path d="M555 260L647 334 M555 326L647 334 M781 334L873 292"/>
+      <path d="M555 260L647 362 M555 326L647 362 M781 362L873 292"/>
+    </g>
+    <g fill="#182f51" stroke="#8eb5ff" stroke-width="2">
+      <circle cx="555" cy="260" r="22"/><circle cx="555" cy="326" r="22"/>
+      <circle cx="873" cy="292" r="22"/>
+    </g>
+    <text x="555" y="267" class="label">x₀</text><text x="555" y="333" class="label">x₁</text>
+    <path d="M865 292h16m-8-8v16" class="line" stroke="#b7d4ff"/>
+    <g fill="#1b3d68" stroke="#8eb5ff" stroke-width="1.9">
+      <circle cx="649" cy="222" r="8.7"/><circle cx="675" cy="222" r="8.7"/><circle cx="701" cy="222" r="8.7"/><circle cx="727" cy="222" r="8.7"/><circle cx="753" cy="222" r="8.7"/><circle cx="779" cy="222" r="8.7"/>
+      <circle cx="649" cy="250" r="8.7"/><circle cx="675" cy="250" r="8.7"/><circle cx="701" cy="250" r="8.7"/><circle cx="727" cy="250" r="8.7"/><circle cx="753" cy="250" r="8.7"/><circle cx="779" cy="250" r="8.7"/>
+      <circle cx="649" cy="278" r="8.7"/><circle cx="675" cy="278" r="8.7"/><circle cx="701" cy="278" r="8.7"/><circle cx="727" cy="278" r="8.7"/><circle cx="753" cy="278" r="8.7"/><circle cx="779" cy="278" r="8.7"/>
+      <circle cx="649" cy="306" r="8.7"/><circle cx="675" cy="306" r="8.7"/><circle cx="701" cy="306" r="8.7"/><circle cx="727" cy="306" r="8.7"/><circle cx="753" cy="306" r="8.7"/><circle cx="779" cy="306" r="8.7"/>
+      <circle cx="649" cy="334" r="8.7"/><circle cx="675" cy="334" r="8.7"/><circle cx="701" cy="334" r="8.7"/><circle cx="727" cy="334" r="8.7"/><circle cx="753" cy="334" r="8.7"/><circle cx="779" cy="334" r="8.7"/>
+      <circle cx="649" cy="362" r="8.7"/><circle cx="675" cy="362" r="8.7"/><circle cx="701" cy="362" r="8.7"/><circle cx="727" cy="362" r="8.7"/><circle cx="753" cy="362" r="8.7"/><circle cx="779" cy="362" r="8.7"/>
+    </g>
+  </g>
+  <g>
+    <rect x="44" y="397" width="404" height="92" rx="16" fill="#103533" stroke="#2b8076" stroke-width="1.7"/>
+    <text x="246" y="433">Sum four output curves</text>
+    <text class="note" x="246" y="466">12 learned curves · 144 parameters</text>
+    <rect x="512" y="397" width="404" height="92" rx="16" fill="#192e50" stroke="#466a9d" stroke-width="1.7"/>
+    <text x="714" y="433">Combine 36 activations</text>
+    <text class="note" x="714" y="466">One linear output · 145 parameters</text>
+    <path class="line" d="M246 489v23q0 20 20 20h121q20 0 20 19v4" stroke="#57e0cb"/>
+    <path d="M400 553h14l-7 12z" fill="#57e0cb"/>
+    <path class="line" d="M714 489v23q0 20-20 20H573q-20 0-20 19v4" stroke="#8eb5ff"/>
+    <path d="M546 553h14l-7 12z" fill="#8eb5ff"/>
+  </g>
+  <text class="head" x="480" y="594">Score the same 256 held-out pairs</text>
+  <text class="note" x="480" y="624">RMSE after 500 Adam steps with seed 17 · Lower is better</text>
+  <g>
+    <text x="169" y="668" class="label mint">KAN</text>
+    <text x="169" y="712" class="label blue">MLP</text>
+    <path d="M229 661H694M229 705H694" fill="none" stroke="#20324a" stroke-width="17" stroke-linecap="round"/>
+    <rect x="221" y="652.5" width="67" height="17" rx="8.5" fill="#57e0cb"/>
+    <rect x="221" y="696.5" width="461" height="17" rx="8.5" fill="#8eb5ff"/>
+    <text x="782" y="668" class="mint">0.00832</text>
+    <text x="782" y="712" class="blue">0.05733</text>
+  </g>
+  <rect x="181" y="748" width="598" height="52" rx="26" fill="#dae8fa"/>
+  <text class="ink" x="480" y="782">Metrics, predictions and the 12 KAN curves</text>
+</svg>
