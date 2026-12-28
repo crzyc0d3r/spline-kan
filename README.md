@@ -18,7 +18,7 @@ python -m unittest -v
 ```
 
 Open `results/edges.svg` in a browser. Pick a column to follow one hidden
-unit. The first two panels show the contributions from inputs x0 and x1.
+unit. The first two panels show the contributions from inputs $`x_0`$ and $`x_1`$.
 Add those values to find the hidden unit's value. Use that sum as the input
 to the curve in the bottom panel. The four bottom contributions add up to
 the prediction. Every panel uses the same scales.
@@ -28,31 +28,18 @@ Reusing a directory replaces its four result files.
 
 ## How it works
 
-The training target is $y = \sin(\pi x_0 + x_1^2)$, with independent
+The training target is $`y = \sin(\pi x_0 + x_1^2)`$, with independent
 uniform inputs between −1 and 1. This makes the effect of changing one
 input depend on the other. Two layers can model that interaction.
 
-```mermaid
-flowchart LR
-    T[512 training pairs] --> A[8 input curves]
-    A --> H[4 hidden sums]
-    H --> B[4 output curves]
-    B --> K[Sum to predict]
-    T --> M[36-unit SiLU MLP]
-    K --> R[Compare RMSE]
-    M --> R
-    E[256 held-out pairs] --> R
-    R --> P[Metrics and predictions]
-    A --> C[Edge samples and plot]
-    B --> C
-```
+![The spline KAN and SiLU MLP train on the same 512 pairs. The KAN learns twelve edge curves. Both models predict the same 256 held-out targets.](docs/architecture.svg)
 
 Each edge learns eleven control values for a cubic spline and one scale
-for a SiLU residual. Its contribution for input $t$ is
+for a SiLU residual. Its contribution for input $`t`$ is
 
-$$
+```math
 \phi(t) = a\,\mathrm{SiLU}(t) + \sum_{k=0}^{10} c_k B_{k,3}(\mathrm{clip}(t,-1,1)).
-$$
+```
 
 The cubic basis uses eight equal intervals. Repeating the endpoint knots
 four times makes each endpoint select its outermost control. The knots
